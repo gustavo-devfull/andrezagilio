@@ -23,7 +23,10 @@ export default function Hero({ interval = 3 }) {
     <section id="topo" className="hero" style={{ background: atual.bg }}>
       <div className="hero-media">
         {SLIDES.map((s, k) => (
-          <img key={s.q} src={s.img} alt="" style={{ opacity: k === i ? 1 : 0 }} />
+          <picture key={s.q}>
+            <source media="(max-width: 900px)" srcSet={s.imgMobile} />
+            <img src={s.img} alt="" style={{ opacity: k === i ? 1 : 0 }} />
+          </picture>
         ))}
       </div>
       <div className="hero-content">

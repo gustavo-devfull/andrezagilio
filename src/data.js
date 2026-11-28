@@ -1,7 +1,11 @@
-import img1 from './assets/1.jpg';
-import img2 from './assets/2-1.jpg';
-import img3 from './assets/3-2.jpg';
-import img4 from './assets/4-2.jpg';
+import img1 from './assets/hero-azul.webp';
+import img2 from './assets/hero-amarelo.webp';
+import img3 from './assets/hero-rosa.webp';
+import img4 from './assets/hero-verde.webp';
+import img1m from './assets/hero-azul-mobile.webp';
+import img2m from './assets/hero-amarelo-mobile.webp';
+import img3m from './assets/hero-rosa-mobile.webp';
+import img4m from './assets/hero-verde-mobile.webp';
 import cartao from './assets/Cartao.jpg';
 import mg7847 from './assets/MG_7847.jpg';
 import mg7840 from './assets/MG_7840.jpg';
@@ -14,10 +18,10 @@ export const INSTAGRAM = 'https://www.instagram.com/dra.andrezagilio/';
 export const TELEFONES = 'Consultas: (16) 3461-9600 | (16) 99795-0485';
 
 export const SLIDES = [
-  { q: 'Baixa estatura?', img: img4, bg: '#1E7A3B', fg: '#fff' },
-  { q: 'Puberdade precoce?', img: img1, bg: '#2B6E93', fg: '#fff' },
-  { q: 'Diabetes infantil?', img: img2, bg: '#F0B13C', fg: '#1E2A3A' },
-  { q: 'Obesidade infantil?', img: img3, bg: '#EE97A6', fg: '#1E2A3A' },
+  { q: 'Baixa estatura?', img: img4, imgMobile: img4m, bg: '#097833', fg: '#fff' },
+  { q: 'Puberdade precoce?', img: img1, imgMobile: img1m, bg: '#2678A3', fg: '#fff' },
+  { q: 'Diabetes infantil?', img: img2, imgMobile: img2m, bg: '#FDBB32', fg: '#1E2A3A' },
+  { q: 'Obesidade infantil?', img: img3, imgMobile: img3m, bg: '#F79AB7', fg: '#1E2A3A' },
 ];
 
 export const AREAS = [
