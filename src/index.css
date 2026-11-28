@@ -72,11 +72,14 @@ input, textarea { font: inherit; }
 .hero-media { position: relative; flex: 1 1 480px; min-height: 440px; }
 .hero-media img {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 18% center;
+  object-fit: cover; object-position: 85% center;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20%);
+  mask-image: linear-gradient(to right, transparent, #000 20%);
   transition: opacity .8s ease;
 }
 .hero-content {
   position: relative; flex: 1 1 420px;
+  order: -1;
   padding: 64px 24px 24px clamp(24px, 4vw, 64px);
   display: flex; align-items: center;
 }
@@ -147,7 +150,7 @@ input, textarea { font: inherit; }
 .areas-titulo { text-align: center; color: var(--azul); font-size: clamp(36px, 4.4vw, 56px); }
 .areas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 28px; align-items: start; }
 .card { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 10px 30px rgba(30, 42, 58, .08); display: flex; flex-direction: column; }
-.card img { width: 100%; aspect-ratio: 1260 / 640; object-fit: cover; display: block; }
+.card img { width: 100%; aspect-ratio: 1260 / 640; object-fit: cover; object-position: center top; display: block; }
 .card-body { padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 16px; border-top: 8px solid; }
 .card h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.1; color: var(--tinta); }
 .card p {
