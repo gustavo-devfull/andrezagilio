@@ -1,7 +1,12 @@
+import { useState } from 'react';
+import Lightbox from './Lightbox.jsx';
 import logoIse from '../assets/logo-ise-444x272-1.png';
 import { GALLERY, TELEFONES, WHATSAPP } from '../data.js';
 
 export default function Atendimentos({ showGallery = true }) {
+  const [aberta, setAberta] = useState(null);
+  const fotos = GALLERY.map(g => ({ src: g.src, alt: 'Clínica ISE' }));
+
   return (
     <section id="atendimentos" className="container atendimentos">
       <div className="atendimentos-topo">
@@ -20,12 +25,21 @@ export default function Atendimentos({ showGallery = true }) {
       </div>
       {showGallery && (
         <div className="galeria">
-          {GALLERY.map(g => (
-            <a key={g.src} href={g.src} target="_blank" rel="noreferrer" style={{ borderColor: g.color, background: g.color }}>
-              <img src={g.src} alt="Clínica ISE" />
+          {GALLERY.map((g, k) => (
+            <a
+              key={g.src}
+              href={g.src}
+              aria-label={`Ampliar foto ${k + 1}`}
+              style={{ borderColor: g.color, background: g.color }}
+              onClick={e => { e.preventDefault(); setAberta(k); }}
+            >
+              <img src={g.src} alt="Clínica ISE" loading="lazy" />
             </a>
           ))}
         </div>
+      )}
+      {aberta !== null && (
+        <Lightbox items={fotos} index={aberta} onChange={setAberta} onClose={() => setAberta(null)} />
       )}
     </section>
   );

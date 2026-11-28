@@ -13,29 +13,48 @@ export default function Contato() {
   };
 
   return (
-    <section className="contato">
+    <section id="contato" className="contato">
       <div className="container contato-inner">
-        <div className="coluna">
-          <h2 className="h2">Envie sua mensagem</h2>
+        <div className="contato-form">
+          <div className="contato-cabecalho">
+            <h2 className="h2">Envie sua mensagem</h2>
+            <p>Tire suas dúvidas ou conte um pouco sobre o seu caso. Responderemos o quanto antes.</p>
+          </div>
           {enviado ? (
             <div className="enviado">Mensagem enviada! Em breve entraremos em contato.</div>
           ) : (
             <form className="form" onSubmit={submit}>
-              <input required name="nome" placeholder="Nome" />
-              <input required name="email" type="email" placeholder="E-mail" />
-              <textarea required name="mensagem" rows={4} placeholder="Mensagem" />
-              <button type="submit" className="unset form-enviar">ENVIAR</button>
+              <div className="form-linha">
+                <label className="campo">
+                  <span>Nome</span>
+                  <input required name="nome" autoComplete="name" placeholder="Seu nome" />
+                </label>
+                <label className="campo">
+                  <span>E-mail</span>
+                  <input required name="email" type="email" autoComplete="email" placeholder="seu@email.com" />
+                </label>
+              </div>
+              <label className="campo">
+                <span>Mensagem</span>
+                <textarea required name="mensagem" rows={5} placeholder="Como podemos ajudar?" />
+              </label>
+              <button type="submit" className="unset form-enviar">Enviar mensagem</button>
             </form>
           )}
         </div>
-        <div className="marque">
+        <aside className="marque">
           <div className="marque-icones">
-            <img src={calendario} alt="" />
-            <img src={relogio} alt="" />
+            <span><img src={calendario} alt="" /></span>
+            <span><img src={relogio} alt="" /></span>
           </div>
-          <p>Marque uma consulta com a Dra. Andreza Gilio</p>
-          <a href={WHATSAPP} target="_blank" rel="noreferrer" className="pill pill-escuro">Clique aqui</a>
-        </div>
+          <h3>Marque uma consulta com a Dra. Andreza Gilio</h3>
+          <p className="marque-texto">Agende pelo WhatsApp de forma rápida e escolha o melhor horário para você.</p>
+          <ul className="marque-fones">
+            <li><span>Telefone</span>(16) 3461-9600</li>
+            <li><span>WhatsApp</span>(16) 99795-0485</li>
+          </ul>
+          <a href={WHATSAPP} target="_blank" rel="noreferrer" className="pill pill-escuro marque-cta">Agendar pelo WhatsApp</a>
+        </aside>
       </div>
     </section>
   );
