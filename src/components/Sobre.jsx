@@ -1,4 +1,4 @@
-import foto from '../assets/DSC00039-1.jpg';
+import foto from '../assets/dra-andreza-gilio.webp';
 import icone from '../assets/Group.svg';
 
 import { Item, Reveal, Stagger, fadeLeft, popIn } from './motion.jsx';
