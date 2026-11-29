@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { Item, Reveal, Stagger } from './motion.jsx';
 import { AREAS, WHATSAPP } from '../data.js';
 
 function AreaCard({ area }) {
   const [aberto, setAberto] = useState(false);
   return (
-    <article className="card">
+    <Item as="article" className="card" whileHover={{ y: -8 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}>
       <div style={{ background: area.color }}>
         <img src={area.img} alt={area.title} />
       </div>
@@ -20,7 +21,7 @@ function AreaCard({ area }) {
           </a>
         </div>
       </div>
-    </article>
+    </Item>
   );
 }
 
@@ -28,10 +29,10 @@ export default function Areas() {
   return (
     <section id="areas" className="areas">
       <div className="container areas-inner">
-        <h2 className="h2 areas-titulo">Áreas de atuação</h2>
-        <div className="areas-grid">
+        <Reveal as="h2" className="h2 areas-titulo">Áreas de atuação</Reveal>
+        <Stagger className="areas-grid" gap={0.15}>
           {AREAS.map(a => <AreaCard key={a.title} area={a} />)}
-        </div>
+        </Stagger>
       </div>
     </section>
   );
