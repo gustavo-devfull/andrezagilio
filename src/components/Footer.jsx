@@ -2,13 +2,15 @@ import logo from '../assets/Camada_1.svg';
 import logoIse from '../assets/logo-ise-444x272-1.png';
 import { INSTAGRAM, TELEFONES, WHATSAPP } from '../data.js';
 
+import { Reveal } from './motion.jsx';
+
 const CORES = ['#1E8540', '#2B6E93', '#F2B33D', '#EE97A6'];
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <div className="footer-topo">
+        <Reveal className="footer-topo">
           <img src={logo} alt="Dra. Andreza Gilio" className="footer-logo" />
           <div className="endereco" style={{ gap: 16 }}>
             <img src={logoIse} alt="ISE" className="logo-ise" style={{ height: 56, borderRadius: 12, padding: 6 }} />
@@ -21,7 +23,7 @@ export default function Footer() {
               <a href={WHATSAPP} target="_blank" rel="noreferrer" className="footer-social" style={{ background: '#1E8540', color: '#fff' }}>WhatsApp</a>
             </div>
           </div>
-        </div>
+        </Reveal>
         <div className="footer-barra">
           {CORES.map(c => <div key={c} style={{ background: c }} />)}
         </div>
