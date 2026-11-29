@@ -10,7 +10,7 @@ import cartao from './assets/Cartao.jpg';
 import mg7847 from './assets/MG_7847.jpg';
 import mg7840 from './assets/MG_7840.jpg';
 import mg7804 from './assets/MG_7804.jpg';
-import mg7786 from './assets/MG_7786.jpg';
+import espacoKids from './assets/espaco-kids.webp';
 import mg7779 from './assets/MG_7779.jpg';
 
 export const WHATSAPP = 'https://wa.me/5516997950485';
@@ -36,6 +36,6 @@ export const GALLERY = [
   { src: mg7847, color: '#2B6E93' },
   { src: mg7840, color: '#F2B33D' },
   { src: mg7804, color: '#EE97A6' },
-  { src: mg7786, color: '#2B6E93' },
+  { src: espacoKids, color: '#2B6E93' },
   { src: mg7779, color: '#1E8540' },
 ];
