@@ -186,7 +186,13 @@ input, textarea { font: inherit; }
 .card { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 10px 30px rgba(30, 42, 58, .08); display: flex; flex-direction: column; }
 .card img { width: 100%; aspect-ratio: 1260 / 640; object-fit: cover; object-position: center top; display: block; }
 .card-body { padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 16px; border-top: 8px solid; }
-.card h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.1; color: var(--tinta); }
+.card-midia { position: relative; }
+.card h3 {
+  position: absolute; left: clamp(20px, 5%, 32px); top: 50%; transform: translateY(-50%);
+  max-width: 55%; margin: 0; text-align: left;
+  font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3vw, 36px); line-height: 1.05;
+  text-wrap: nowrap;
+}
 .card p {
   margin: 0; font-size: 16px; line-height: 1.65; color: #3A4757; text-wrap: pretty;
   display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
